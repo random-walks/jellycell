@@ -6,6 +6,30 @@ Versioning policy: **patch bumps are cheap**. See [docs/development/releasing.md
 
 ## [Unreleased]
 
+## [1.4.1] — 2026-12-05
+
+Docs and packaging only. No code, cache-key, schema, or agent-guide
+changes.
+
+### Fixed — PyPI page
+
+- README links to `LICENSE`, `CONTRIBUTING.md`, `docs/reference/`,
+  `docs/spec/v0.md` and `docs/development/` were relative, so they were
+  dead on PyPI. They now point at Read the Docs or GitHub.
+- Rewrote the garbled cache-invalidation sentence after the `jc.*`
+  example ("Change `tour:1` → `tour:2` invalidates…").
+- Install block leads with `uv add`; `pip install` still works.
+- Small wording fixes; aligned the `site/` comment in the project tree.
+
+### Added
+
+- `SECURITY.md` with a private reporting address.
+
+### Security
+
+- The lockfile and CI actions were refreshed in #27. That changes the
+  dev and CI environment only; runtime dependency floors are unchanged.
+
 ## [1.4.0] — 2026-04-20
 
 Closes [#24](https://github.com/random-walks/jellycell/issues/24) and
@@ -875,7 +899,8 @@ Each contract has a documented ceremony for changes — see [docs/development/re
 - `cache prune` removes manifests but not blobs. diskcache deduplicates content-addressed storage so disk impact is small; a ref-counted blob GC lands in a future release.
 - `jc.cache` argument hashing uses pickle. Unpicklable inputs raise clearly at call time; a JSON-default fallback can come later.
 
-[Unreleased]: https://github.com/random-walks/jellycell/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/random-walks/jellycell/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/random-walks/jellycell/releases/tag/v1.4.1
 [1.4.0]: https://github.com/random-walks/jellycell/releases/tag/v1.4.0
 [1.3.5]: https://github.com/random-walks/jellycell/releases/tag/v1.3.5
 [1.3.1]: https://github.com/random-walks/jellycell/releases/tag/v1.3.1
