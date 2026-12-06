@@ -2,7 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/jellycell?color=blue)](https://pypi.org/project/jellycell/)
 [![Docs](https://img.shields.io/badge/docs-readthedocs-blue)](https://jellycell.readthedocs.io)
-[![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-green)](https://github.com/random-walks/jellycell/blob/main/LICENSE)
 [![Python](https://img.shields.io/pypi/pyversions/jellycell)](https://pypi.org/project/jellycell/)
 
 ***A living catalogue for reproducible analyses. Plain-text notebooks, content-addressed cell-output caching, live HTML viewer. Agent-friendly from day one.***
@@ -17,14 +17,16 @@ jellycell keeps the things that made notebooks useful (cell-level thinking, rich
 - **Outputs are content-addressed.** Every cell's output is keyed on `(normalized source, declared + detected deps, lockfile-aware env hash)`. Re-run → cache hit. Change a cell → only that cell + its dependents re-execute. Outputs live in a sidecar cache, not in your commits.
 - **Provenance is first-class.** Every artifact is tagged with the cell + notebook + cache key that produced it. `jc.load("artifacts/foo.json")` implicitly declares the dep edge. No hand-written DAGs.
 - **HTML reports are free.** `jellycell render` produces byte-identical static HTML; `jellycell view` serves the same pages live with SSE-backed reload while you edit. Side-nav, artifact browser, no build step.
-- **Agents drop in without onboarding.** Every CLI command supports `--json` with a versioned schema. `jellycell prompt --write` drops `AGENTS.md` + `CLAUDE.md` at your repo root so Cursor, Codex, GitHub Copilot, Claude Code, Aider, and every other AGENTS.md-native tool picks up the canonical agent guide with zero config.
+- **Agents drop in without onboarding.** Every CLI command supports `--json` with a versioned schema. `jellycell prompt --write` drops `AGENTS.md` + `CLAUDE.md` at your repo root so Cursor, Codex, GitHub Copilot, Claude Code, Aider, and other tools that read AGENTS.md pick up the agent guide without extra setup.
 
 ## Install
 
 ```bash
-pip install jellycell            # CLI only (no live viewer)
-pip install 'jellycell[server]'  # with `jellycell view`
+uv add jellycell               # CLI only (no live viewer)
+uv add 'jellycell[server]'     # with `jellycell view`
 ```
+
+`pip install jellycell` / `pip install 'jellycell[server]'` work too.
 
 Requires Python ≥ 3.11.
 
@@ -65,13 +67,13 @@ summary = df.describe()
 jc.table(summary)
 ```
 
-Change `tour:1` → `tour:2` invalidates on the next run. Edit nothing → both hit the cache.
+Editing `tour:1` invalidates it and `tour:2` (which depends on it) on the next run. Edit nothing and both hit the cache.
 
 Full docs: **https://jellycell.readthedocs.io**
 
 ## Composition, not reinvention
 
-jellycell's value is the **composition**, not the parts. We piggyback on the best tools in the Jupyter ecosystem:
+jellycell's value is the **composition**, not the parts. It builds on established tools from the Jupyter ecosystem:
 
 | We piggyback on | For |
 | --- | --- |
@@ -84,7 +86,7 @@ jellycell's value is the **composition**, not the parts. We piggyback on the bes
 | **watchfiles + sse-starlette** | live reload |
 | **pydantic + typer** | CLI + config + schemas |
 
-The bits we own are the ones that tie these together: tag vocabulary, cache key derivation, manifest format, per-cell orchestration, page shell, dep graph, agent guide. The full piggyback map is in [`docs/reference/architecture.md`](docs/reference/architecture.md).
+The bits we own are the ones that tie these together: tag vocabulary, cache key derivation, manifest format, per-cell orchestration, page shell, dep graph, agent guide. The full piggyback map is in [`docs/reference/architecture.md`](https://jellycell.readthedocs.io/en/stable/reference/architecture.html).
 
 ## Is this for you?
 
@@ -109,7 +111,7 @@ my-project/
 ├── notebooks/              # .py notebooks (jupytext percent format)
 ├── data/                   # inputs
 ├── artifacts/              # jc.save outputs
-├── site/                # rendered HTML (jellycell render)
+├── site/                   # rendered HTML (jellycell render)
 └── .jellycell/cache/       # content-addressed cache (gitignored)
 ```
 
@@ -120,13 +122,13 @@ my-project/
 - **Project layout**: [project-layout](https://jellycell.readthedocs.io/en/stable/project-layout.html)
 - **CLI reference**: [cli-reference](https://jellycell.readthedocs.io/en/stable/cli-reference.html)
 - **Agent guide**: [agent-guide](https://jellycell.readthedocs.io/en/stable/agent-guide.html) — what `jellycell prompt` emits
-- **Reference**: [docs/reference/](docs/reference/index.md) — living architecture + §10 contracts
-- **Historical spec**: [docs/spec/v0.md](docs/spec/v0.md) — frozen genesis / v1.0 build spec
+- **Reference**: [docs/reference/](https://jellycell.readthedocs.io/en/stable/reference/index.html) — living architecture + §10 contracts
+- **Historical spec**: [docs/spec/v0.md](https://jellycell.readthedocs.io/en/stable/spec/v0.html) — frozen genesis / v1.0 build spec
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/development/](docs/development/). Short version: bugfix PRs are welcome and bump patch; feature PRs should open an issue first. The three §10 contracts (`--json` schemas, cache key algorithm, agent guide content) are deliberate ceremonies — read [docs/development/releasing.md](docs/development/releasing.md) before touching them.
+See [CONTRIBUTING.md](https://github.com/random-walks/jellycell/blob/main/CONTRIBUTING.md) and [docs/development/](https://github.com/random-walks/jellycell/tree/main/docs/development). Short version: bugfix PRs are welcome and bump patch; feature PRs should open an issue first. The three §10 contracts (`--json` schemas, cache key algorithm, agent guide content) are deliberate ceremonies — read [docs/development/releasing.md](https://jellycell.readthedocs.io/en/stable/development/releasing.html) before touching them.
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](https://github.com/random-walks/jellycell/blob/main/LICENSE).
